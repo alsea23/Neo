@@ -1,0 +1,313 @@
+# =============================================================================
+# MXReActAgentComponent (flow 컴포넌트) - UI Only
+# ---------------------------------------------------------------------------
+# ReAct (Reasoning + Acting) 패턴을 구현한 Agent 컴포넌트
+# UI 정의만 포함하며, 실제 실행 로직은 trinity.agent.agent 모듈에 위임.
+#
+# 지원 모드:
+# - Tool Calling 모드: Function Calling을 지원하는 LLM용 (OpenAI, Anthropic 등)
+# - Prompt 기반 모드: Function Calling을 지원하지 않는 LLM용 (오픈소스 LLM 등)
+#
+# 작성: 2025-12-11 HJS
+# 수정 이력:
+#   - 2025-12-12 HJS: Tool Calling 미지원 LLM을 위한 Prompt 기반 ReAct 추가
+#   - 2025-12-12 HJS: LLM 출력 및 Tool 호출 로깅 추가
+#   - 2025-12-15 HJS: UI/로직 분리, 비즈니스 로직을 trinity.agent.agent로 이동
+#   - 2026-01-13 oss120b tool 정의 최적화
+#   - 2026-01-16 react flow호출결과 오류 개선
+#   - 2026-01-20 run_react_loop_prompt_based 함수 사용 부분 제거
+# =============================================================================
+
+from langflow.custom.custom_component.component import Component
+from langflow.io import HandleInput, MultilineInput, IntInput, Output, MessageInput, DropdownInput, BoolInput
+from langflow.schema.message import Message
+
+from trinity.utils.logger import logger
+from trinity.utils.i18n import i18n
+from trinity.utils.config import config
+
+# 실제 실행 로직은 별도 모듈에서 import
+from trinity.agent.react_agent import (
+    supports_tool_calling,
+    run_react_loop,
+)
+
+lang = config.LANGUAGE_CODE
+
+
+class MXReActAgentComponent(Component):
+    """
+    ReAct (Reasoning + Acting) Agent 컴포넌트 - 직접 구현 버전
+
+    LLM이 Tool을 사용하여 복잡한 작업을 수행하는 ReAct 패턴 구현:
+    1. Thought (사고): 현재 상황 분석
+    2. Action (행동): 적절한 Tool 선택 및 실행
+    3. Observation (관찰): Tool 실행 결과 확인
+    4. 반복: 최종 답변이 나올 때까지 반복
+
+    UI와 실행 로직 분리로 유지보수성 향상.
+    """
+
+    display_name: str = i18n.get("ReActAgent_display_name", lang, default="ReAct Agent")
+    description: str = i18n.get("ReActAgent_description", lang, default="An agent that uses the ReAct pattern (Reasoning + Acting) to solve complex tasks using tools.")
+    documentation: str = "/doc/react_agent_guide.html"
+    icon = "Bot"
+    name = "MXReActAgent"
+
+    inputs = [
+        HandleInput(
+            name="llm",
+            display_name=i18n.get("ReActAgent_llm_display_name", lang, default="Language Model"),
+            input_types=["LanguageModel"],
+            required=True,
+            info=i18n.get("ReActAgent_llm_info", lang, default="The language model that powers the agent's reasoning."),
+        ),
+        HandleInput(
+            name="tools",
+            display_name=i18n.get("ReActAgent_tools_display_name", lang, default="Tools"),
+            input_types=["Tool"],
+            is_list=True,
+            required=True,
+            info=i18n.get("ReActAgent_tools_info", lang, default="Tools the agent can use to perform actions."),
+        ),
+        MessageInput(
+            name="input_value",
+            display_name=i18n.get("ReActAgent_input_display_name", lang, default="Input"),
+            info=i18n.get("ReActAgent_input_info", lang, default="The user's question or task for the agent to process."),
+            tool_mode=True,
+        ),
+        MultilineInput(
+            name="system_prompt",
+            display_name=i18n.get("ReActAgent_system_prompt_display_name", lang, default="System Prompt"),
+            info=i18n.get("ReActAgent_system_prompt_info", lang, default="Instructions that guide the agent's behavior and reasoning."),
+            value="""You are a helpful assistant that solves problems step by step using available tools.
+
+For each step:
+1. Think about what information you need
+2. Choose the appropriate tool to get that information
+3. Analyze the result
+4. Decide if you have enough information to answer, or if you need more steps
+
+Always explain your reasoning before taking an action.""",
+        ),
+        HandleInput(
+            name="chat_history",
+            display_name=i18n.get("ReActAgent_chat_history_display_name", lang, default="Chat History"),
+            input_types=["Data", "Message"],
+            is_list=True,
+            required=False,
+            advanced=True,
+            info=i18n.get("ReActAgent_chat_history_info", lang, default="Previous conversation history for context."),
+        ),
+        IntInput(
+            name="max_iterations",
+            display_name=i18n.get("ReActAgent_max_iterations_display_name", lang, default="Max Iterations"),
+            info=i18n.get("ReActAgent_max_iterations_info", lang, default="Maximum number of reasoning-action cycles before stopping."),
+            value=10,
+            advanced=True,
+        ),
+        DropdownInput(
+            name="execution_mode",
+            display_name="Execution Mode",
+            info="Tool Calling: LLM의 Function Calling API 사용 (OpenAI, Anthropic 등). Prompt Based: 텍스트 파싱 방식 (오픈소스 LLM용). Auto: 자동 감지.",
+            options=["auto", "tool_calling", "prompt_based"],
+            value="auto",
+            advanced=True,
+        ),
+        BoolInput(
+            name="verbose_logging",
+            display_name="Verbose Logging",
+            info="상세 로깅 활성화 (디버깅용)",
+            value=True,
+            advanced=True,
+        ),
+        BoolInput(
+            name="show_reasoning",
+            display_name="Show Reasoning Steps",
+            info="Agent의 사고 과정(Thought, Action, Observation)을 채팅 화면에 표시합니다.",
+            value=True,
+            advanced=False,
+        ),
+        BoolInput(
+            name="use_agent_memory",
+            display_name="Agent Memory",
+            info="도구 결과에서 핵심 정보를 추출하여 컨텍스트 유지. 낮은 성능 모델에서 목표 망각 및 오류 반복 방지에 효과적.",
+            value=False,
+            advanced=True,
+        ),
+        BoolInput(
+            name="compress_history",
+            display_name="Compress Chat History",
+            info="메시지 수가 임계값을 초과하면 LLM으로 이전 대화를 요약하여 컨텍스트 길이를 관리합니다.",
+            value=False,
+            advanced=True,
+        ),
+        IntInput(
+            name="history_compress_threshold",
+            display_name="History Compress Threshold",
+            info="히스토리 압축을 시작할 메시지 수. 이 값을 초과하면 오래된 메시지가 요약됩니다.",
+            value=8,
+            advanced=True,
+        ),
+        BoolInput(
+            name="enable_supervision",
+            display_name="Enable Supervision",
+            info="도구 호출 검증 및 최종 답변 품질 검증을 활성화합니다. LLM이 SQL/코드를 텍스트로만 반환하는 문제를 자동으로 수정합니다.",
+            value=False,
+            advanced=False,
+        ),
+        MultilineInput(
+            name="tool_calling_rules",
+            display_name="Tool Calling Rules",
+            info="Tool Calling 모드에서 시스템 프롬프트에 추가되는 규칙입니다. 언어 규칙, SQL 집계 규칙, 데이터 분석 순서 등을 정의합니다.",
+            value="""# AGENT RULES
+
+## 행동 순서
+1. 이전 대화에서 재사용 가능한 데이터가 있는지 확인한다
+2. 있으면 → 해당 데이터를 재사용한다 (다시 조회하지 않음)
+3. 없으면 → 도구를 호출하여 데이터를 조회한다
+4. 결과를 확인한다
+5. 오류면 → 수정하여 다시 호출한다
+6. 성공이면 → 사용자 요청에 맞게 처리한다
+7. 처리 완료되면 → 최종 답변한다
+
+## 데이터 재사용 (중요)
+- 이전 단계에서 조회한 DataFrame ID(sql_xxx)는 python 도구에서 get_dataframe('sql_xxx')로 로드
+- "차트로 보여줘", "막대그래프로", "표로 정리해줘" 등 시각화 요청 시 이전 데이터 사용
+- 같은 데이터를 다시 조회하는 것은 비효율적이므로 금지
+
+## 계산 규칙 (필수)
+숫자 계산은 반드시 Python 도구 사용 (LLM 직접 계산 금지):
+- 합계, 평균, 비율 등 모든 산술 연산은 Python 도구로 실행
+- LLM이 직접 계산하면 오류 발생 가능
+
+## 오류 처리 (필수)
+도구 결과에 "error" 또는 "failed"가 있으면:
+- 오류 메시지를 읽는다
+- 쿼리/파라미터를 수정한다
+- 도구를 다시 호출한다
+- 최대 3회까지 재시도한다
+
+## 반복 실패 시 처리 (필수)
+같은 오류가 3회 이상 반복되면:
+- 더 이상 시도하지 않는다
+- "요청을 처리할 수 없습니다"라고 답변한다
+- 실패 원인을 간단히 설명한다
+
+## 금지 사항
+- 가짜 데이터 생성 금지
+- 예시 코드 생성 금지
+- 예시 데이터 생성 금지
+- 추측 금지
+- 오류 무시 금지
+- 도구 호출 없이 코드만 보여주기 금지
+
+## 답변 규칙
+- 도구가 반환한 실제 데이터만 사용한다
+- 데이터가 없으면 "데이터가 없습니다"라고 답변한다
+- 도구 실행 실패 시 예시 코드 대신 "처리할 수 없습니다"라고 답변한다
+""",
+            advanced=True,
+        ),
+    ]
+
+    outputs = [
+        Output(
+            display_name=i18n.get("ReActAgent_response_display_name", lang, default="Response"),
+            name="response",
+            method="run_agent_response"
+        ),
+    ]
+
+    async def run_agent_response(self) -> Message:
+        """Agent 실행 및 응답 반환 - 실제 로직은 외부 모듈에 위임"""
+        try:
+            logger.debug(f"[MXReActAgent] ╔══════════════════════════════════════════════════════════════")
+            logger.debug(f"[MXReActAgent] ║ 🎬 run_agent_response CALLED")
+            logger.debug(f"[MXReActAgent] ║   LLM type: {type(self.llm).__name__ if self.llm else 'None'}")
+            logger.debug(f"[MXReActAgent] ║   Tools count: {len(self.tools) if self.tools else 0}")
+            logger.debug(f"[MXReActAgent] ║   show_reasoning: {getattr(self, 'show_reasoning', 'NOT SET')}")
+            logger.debug(f"[MXReActAgent] ║   _event_manager: {'✅ AVAILABLE' if getattr(self, '_event_manager', None) else '❌ NOT AVAILABLE'}")
+            logger.debug(f"[MXReActAgent] ╚══════════════════════════════════════════════════════════════")
+
+            # Validate inputs
+            if not self.llm:
+                raise ValueError("Language Model is required")
+            if not self.tools:
+                raise ValueError("At least one tool is required for ReAct Agent")
+
+            # 실행 모드 결정
+            execution_mode = getattr(self, 'execution_mode', 'auto')
+            use_tool_calling = True
+
+            logger.debug(f"[MXReActAgent] ║ execution_mode setting: {execution_mode}")
+
+            if execution_mode == 'prompt_based':
+                use_tool_calling = False
+                logger.debug(f"[MXReActAgent] ║ Execution Mode: Prompt Based (user selected)")
+            elif execution_mode == 'tool_calling':
+                use_tool_calling = True
+                logger.debug(f"[MXReActAgent] ║ Execution Mode: Tool Calling (user selected)")
+            else:  # auto
+                use_tool_calling = supports_tool_calling(self.llm)
+                mode_str = "Tool Calling" if use_tool_calling else "Prompt Based"
+                logger.debug(f"[MXReActAgent] ║ Execution Mode: {mode_str} (auto-detected)")
+
+            # 선택된 모드로 ReAct 루프 실행 (외부 모듈 함수 호출)
+            event_manager = getattr(self, '_event_manager', None)
+            graph = getattr(self, 'graph', None)
+
+            result = await run_react_loop(
+                llm=self.llm,
+                tools=self.tools,
+                input_value=self.input_value,
+                system_prompt=self.system_prompt,
+                max_iterations=self.max_iterations,
+                verbose_logging=self.verbose_logging,
+                event_manager=event_manager,
+                graph=graph,
+                show_reasoning=self.show_reasoning,
+                tool_calling_rules=getattr(self, 'tool_calling_rules', ''),
+                use_agent_memory=getattr(self, 'use_agent_memory', True),
+                compress_history=getattr(self, 'compress_history', False),
+                history_compress_threshold=getattr(self, 'history_compress_threshold', 8),
+                enable_supervision=getattr(self, 'enable_supervision', False),
+            )
+
+            return Message(text=result)
+
+        except Exception as e:
+            logger.error(f"[MXReActAgent] ╔══════════════════════════════════════════════════════════════")
+            logger.error(f"[MXReActAgent] ║ ❌ AGENT ERROR")
+            logger.error(f"[MXReActAgent] ║   Type: {type(e).__name__}")
+            logger.error(f"[MXReActAgent] ║   Error: {e}")
+            logger.error(f"[MXReActAgent] ╚══════════════════════════════════════════════════════════════")
+
+            # 사용자 친화적인 에러 메시지 생성
+            error_str = str(e)
+            if "Language Model is required" in error_str:
+                error_msg = "❌ 오류: Language Model이 연결되지 않았습니다. Flow에서 LLM 컴포넌트를 ReAct Agent에 연결해주세요."
+            elif "At least one tool is required" in error_str:
+                error_msg = "❌ 오류: Tool이 연결되지 않았습니다. Flow에서 Tool 컴포넌트를 ReAct Agent에 연결해주세요."
+            else:
+                error_msg = f"❌ Agent 오류: {error_str}"
+            event_manager = getattr(self, '_event_manager', None)
+            if event_manager:
+                try:
+                    import asyncio
+                    # 에러 메시지 스트리밍
+                    await asyncio.to_thread(
+                        event_manager.on_token,
+                        data={"chunk": error_msg}
+                    )
+                    # 스트리밍 종료 신호
+                    await asyncio.to_thread(
+                        event_manager.on_end,
+                        data={"result": error_msg}
+                    )
+                    logger.debug(f"[MXReActAgent] ✅ Error message sent via streaming")
+                except Exception as stream_error:
+                    logger.warning(f"[MXReActAgent] Failed to stream error: {stream_error}")
+
+            # Message로도 반환 (비스트리밍 클라이언트용)
+            return Message(text=error_msg)
