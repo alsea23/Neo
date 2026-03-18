@@ -1,0 +1,1673 @@
+{
+  "access_type": "PRIVATE",
+  "action_description": null,
+  "action_name": null,
+  "data": {
+    "edges": [
+      {
+        "animated": false,
+        "className": "",
+        "data": {
+          "sourceHandle": {
+            "dataType": "ChatInput",
+            "id": "ChatInput-GEl4T",
+            "name": "history_message",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "input_value",
+            "id": "MXLLModelComponent-Tmcyn",
+            "inputTypes": [
+              "Message"
+            ],
+            "type": "str"
+          }
+        },
+        "id": "xy-edge__ChatInput-GEl4T{œdataTypeœ:œChatInputœ,œidœ:œChatInput-GEl4Tœ,œnameœ:œhistory_messageœ,œoutput_typesœ:[œMessageœ]}-MXLLModelComponent-Tmcyn{œfieldNameœ:œinput_valueœ,œidœ:œMXLLModelComponent-Tmcynœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "selected": false,
+        "source": "ChatInput-GEl4T",
+        "sourceHandle": "{œdataTypeœ:œChatInputœ,œidœ:œChatInput-GEl4Tœ,œnameœ:œhistory_messageœ,œoutput_typesœ:[œMessageœ]}",
+        "target": "MXLLModelComponent-Tmcyn",
+        "targetHandle": "{œfieldNameœ:œinput_valueœ,œidœ:œMXLLModelComponent-Tmcynœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}"
+      },
+      {
+        "animated": false,
+        "className": "",
+        "data": {
+          "sourceHandle": {
+            "dataType": "MXLLModelComponent",
+            "id": "MXLLModelComponent-Tmcyn",
+            "name": "text_output",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "input_value",
+            "id": "ChatOutput-RGgko",
+            "inputTypes": [
+              "Data",
+              "DataFrame",
+              "Message"
+            ],
+            "type": "other"
+          }
+        },
+        "id": "xy-edge__MXLLModelComponent-Tmcyn{œdataTypeœ:œMXLLModelComponentœ,œidœ:œMXLLModelComponent-Tmcynœ,œnameœ:œtext_outputœ,œoutput_typesœ:[œMessageœ]}-ChatOutput-RGgko{œfieldNameœ:œinput_valueœ,œidœ:œChatOutput-RGgkoœ,œinputTypesœ:[œDataœ,œDataFrameœ,œMessageœ],œtypeœ:œotherœ}",
+        "selected": false,
+        "source": "MXLLModelComponent-Tmcyn",
+        "sourceHandle": "{œdataTypeœ:œMXLLModelComponentœ,œidœ:œMXLLModelComponent-Tmcynœ,œnameœ:œtext_outputœ,œoutput_typesœ:[œMessageœ]}",
+        "target": "ChatOutput-RGgko",
+        "targetHandle": "{œfieldNameœ:œinput_valueœ,œidœ:œChatOutput-RGgkoœ,œinputTypesœ:[œDataœ,œDataFrameœ,œMessageœ],œtypeœ:œotherœ}"
+      },
+      {
+        "animated": false,
+        "className": "",
+        "data": {
+          "sourceHandle": {
+            "dataType": "prompt_template",
+            "id": "prompt_template-qLIfT",
+            "name": "prompt_result",
+            "output_types": [
+              "Message"
+            ]
+          },
+          "targetHandle": {
+            "fieldName": "system_message",
+            "id": "MXLLModelComponent-Tmcyn",
+            "inputTypes": [
+              "Message"
+            ],
+            "type": "str"
+          }
+        },
+        "id": "xy-edge__prompt_template-qLIfT{œdataTypeœ:œprompt_templateœ,œidœ:œprompt_template-qLIfTœ,œnameœ:œprompt_resultœ,œoutput_typesœ:[œMessageœ]}-MXLLModelComponent-Tmcyn{œfieldNameœ:œsystem_messageœ,œidœ:œMXLLModelComponent-Tmcynœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}",
+        "selected": false,
+        "source": "prompt_template-qLIfT",
+        "sourceHandle": "{œdataTypeœ:œprompt_templateœ,œidœ:œprompt_template-qLIfTœ,œnameœ:œprompt_resultœ,œoutput_typesœ:[œMessageœ]}",
+        "target": "MXLLModelComponent-Tmcyn",
+        "targetHandle": "{œfieldNameœ:œsystem_messageœ,œidœ:œMXLLModelComponent-Tmcynœ,œinputTypesœ:[œMessageœ],œtypeœ:œstrœ}"
+      }
+    ],
+    "nodes": [
+      {
+        "data": {
+          "id": "ChatInput-GEl4T",
+          "node": {
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "description": "Get chat inputs from the Playground.",
+            "display_name": "Chat Input",
+            "documentation": "/doc/chat_input_guide.html",
+            "edited": false,
+            "field_order": [
+              "input_value",
+              "should_store_message",
+              "sender",
+              "sender_name",
+              "session_id",
+              "files",
+              "background_color",
+              "chat_icon",
+              "text_color",
+              "n_messages",
+              "sender_type",
+              "order",
+              "template",
+              "remove_code_blocks",
+              "remove_markdown_tables"
+            ],
+            "frozen": false,
+            "icon": "MessagesSquare",
+            "legacy": false,
+            "lf_version": "260304-007",
+            "metadata": {
+              "code_hash": "e17f9343fdc5",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "lfx",
+                    "version": "0.3.0"
+                  },
+                  {
+                    "name": "trinity",
+                    "version": "260304.post7"
+                  }
+                ],
+                "total_dependencies": 2
+              },
+              "module": "custom_components.chat_input"
+            },
+            "minimized": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Chat History Message",
+                "group_outputs": true,
+                "method": "history_message_response",
+                "name": "history_message",
+                "selected": "Message",
+                "tool_mode": true,
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__"
+              },
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Chat Message",
+                "group_outputs": true,
+                "method": "message_response",
+                "name": "message",
+                "selected": "Message",
+                "tool_mode": true,
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__"
+              }
+            ],
+            "pinned": false,
+            "template": {
+              "_type": "Component",
+              "background_color": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Background Color",
+                "dynamic": false,
+                "info": "The background color of the icon.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "background_color",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "chat_icon": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Icon",
+                "dynamic": false,
+                "info": "The icon of the message.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "chat_icon",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "import json\nimport re\nfrom lfx.base.data.utils import IMG_FILE_TYPES, TEXT_FILE_TYPES\nfrom lfx.base.io.chat import ChatComponent\nfrom lfx.inputs.inputs import BoolInput, IntInput\nfrom lfx.io import (\n    DropdownInput,\n    FileInput,\n    MessageTextInput,\n    MultilineInput,\n    Output,\n)\nfrom lfx.schema.message import Message\nfrom lfx.utils.constants import (\n    MESSAGE_SENDER_AI,\n    MESSAGE_SENDER_NAME_USER,\n    MESSAGE_SENDER_USER,\n)\nfrom trinity.utils.logger import logger\n\n\nclass ChatInput(ChatComponent):\n    display_name = \"Chat Input\"\n    description = \"Get chat inputs from the Playground.\"\n    documentation: str = \"/doc/chat_input_guide.html\"\n    icon = \"MessagesSquare\"\n    name = \"ChatInput\"\n    minimized = False\n\n    inputs = [\n        MultilineInput(\n            name=\"input_value\",\n            display_name=\"Input Text\",\n            value=\"\",\n            info=\"Message to be passed as input.\",\n            input_types=[],\n            show=True,\n            advanced=False,\n        ),\n        BoolInput(\n            name=\"should_store_message\",\n            display_name=\"Store Messages\",\n            info=\"Store the message in the history.\",\n            value=True,\n            advanced=True,\n        ),\n        DropdownInput(\n            name=\"sender\",\n            display_name=\"Sender Type\",\n            options=[MESSAGE_SENDER_AI, MESSAGE_SENDER_USER],\n            value=MESSAGE_SENDER_USER,\n            info=\"Type of sender.\",\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"sender_name\",\n            display_name=\"Sender Name\",\n            info=\"Name of the sender.\",\n            value=MESSAGE_SENDER_NAME_USER,\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"session_id\",\n            display_name=\"Session ID\",\n            info=\"The session ID of the chat. If empty, the current session ID parameter will be used.\",\n            advanced=True,\n        ),\n        FileInput(\n            name=\"files\",\n            display_name=\"Files\",\n            file_types=TEXT_FILE_TYPES + IMG_FILE_TYPES,\n            info=\"Files to be sent with the message.\",\n            advanced=True,\n            is_list=True,\n            temp_file=True,\n        ),\n        MessageTextInput(\n            name=\"background_color\",\n            display_name=\"Background Color\",\n            info=\"The background color of the icon.\",\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"chat_icon\",\n            display_name=\"Icon\",\n            info=\"The icon of the message.\",\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"text_color\",\n            display_name=\"Text Color\",\n            info=\"The text color of the name\",\n            advanced=True,\n        ),\n        IntInput(\n            name=\"n_messages\",\n            display_name=\"Number of Messages\",\n            info=\"Number of recent messages to process from history. Default: 1 (last message only)\",\n            value=20,\n            advanced=True,\n        ),\n        DropdownInput(\n            name=\"sender_type\",\n            display_name=\"Sender Type Filter\",\n            options=[\"User Only\", \"AI Only\", \"All\"],\n            value=\"All\",\n            info=\"Filter messages by sender type.\",\n            advanced=True,\n        ),\n        DropdownInput(\n            name=\"order\",\n            display_name=\"Message Order\",\n            options=[\"Ascending\", \"Descending\"],\n            value=\"Ascending\",\n            info=\"Order of messages (Descending = newest first).\",\n            advanced=True,\n        ),\n        MultilineInput(\n            name=\"template\",\n            display_name=\"Message Template\",\n            info=\"Template for formatting messages. Use {content}, {role}, etc. Leave empty for raw content only.\",\n            value=\"{role}: {content}\",\n            advanced=True,\n        ),\n        BoolInput(\n            name=\"remove_code_blocks\",\n            display_name=\"Remove Code Blocks\",\n            info=\"Remove code blocks (```...```) from AI responses in chat history.\",\n            value=False,\n            advanced=True,\n        ),\n        BoolInput(\n            name=\"remove_markdown_tables\",\n            display_name=\"Remove Markdown Tables\",\n            info=\"Remove markdown tables from chat history.\",\n            value=False,\n            advanced=True,\n        ),\n    ]\n    outputs = [\n        Output(display_name=\"Chat History Message\", name=\"history_message\", method=\"history_message_response\", group_outputs=True),\n        Output(display_name=\"Chat Message\", name=\"message\", method=\"message_response\", group_outputs=True)\n    ]\n\n    async def history_message_response(self) -> Message:\n        \"\"\"\n        히스토리 기반 메세지 입력\n        \"\"\"\n        background_color = self.background_color\n        text_color = self.text_color\n        icon = self.chat_icon\n\n        # input_value가 JSON 배열인지 확인하고 파싱\n        processed_text = self.input_value\n        try:\n            # JSON 배열 형식의 멀티턴 메시지 처리\n            messages = json.loads(self.input_value)\n            if isinstance(messages, list) and len(messages) > 0:\n                # sender_type 필터 적용\n                sender_type = getattr(self, 'sender_type', 'User Only')\n                if sender_type == 'User Only':\n                    messages = [msg for msg in messages if msg.get('role') == 'user']\n                elif sender_type == 'AI Only':\n                    messages = [msg for msg in messages if msg.get('role') in ['assistant', 'ai']]\n                # 'All'이면 필터링 안함\n\n                # AI 응답에서 코드 블록 및 마크다운 테이블 제거 (옵션이 활성화된 경우)\n                remove_code_blocks = getattr(self, 'remove_code_blocks', False)\n                remove_markdown_tables = getattr(self, 'remove_markdown_tables', False)\n\n                if remove_code_blocks or remove_markdown_tables:\n                    for msg in messages:\n                        if isinstance(msg, dict) and msg.get('role') in ['assistant', 'ai']:\n                            content = msg.get('content', '')\n\n                            # 코드 블록 제거: ```...``` 형식\n                            if remove_code_blocks:\n                                # 멀티라인 코드 블록 제거 (```language\\ncode\\n``` 형식)\n                                content = re.sub(r'```[\\s\\S]*?```', '', content, flags=re.MULTILINE)\n                                # 인라인 코드는 유지 (`code` 형식)\n\n                            # 마크다운 테이블 제거\n                            if remove_markdown_tables:\n                                # 테이블 행 패턴 (| col1 | col2 | 형식)\n                                # 연속된 테이블 행들을 찾아서 제거\n                                content = re.sub(r'(?:^\\|.+\\|$\\n?)+', '', content, flags=re.MULTILINE)\n\n                            msg['content'] = content.strip()\n\n                # n_messages 개수만큼 최근 메시지 가져오기\n                n_messages = getattr(self, 'n_messages', 20)\n                order = getattr(self, 'order', 'Descending')\n\n                # 최신 n개를 선택\n                if n_messages > 0:\n                    # Ascending: 최신이 뒤에 있으므로 뒤에서 n개\n                    # Descending: 최신이 앞에 있으므로 앞에서 n개\n                    if order == 'Ascending':\n                        selected_messages = messages[-n_messages:]  # 뒤에서 n개\n                    else:\n                        selected_messages = messages[:n_messages]   # 앞에서 n개\n                else:\n                    selected_messages = messages[-1:] if order == 'Ascending' else messages[:1]\n\n                logger.debug(f\"[ChatInput] Processing {len(selected_messages)} messages from total {len(messages)} \"\n                           f\"(sender_type={sender_type}, order={order}, n_messages={n_messages})\")\n\n                # template 적용\n                template = getattr(self, 'template', '')\n                if template:\n                    # 템플릿이 있으면 각 메시지를 템플릿으로 포맷팅\n                    formatted_messages = []\n                    for msg in selected_messages:\n                        if isinstance(msg, dict):\n                            # {content}, {role} 등을 치환\n                            formatted = template\n                            for key, value in msg.items():\n                                formatted = formatted.replace(f\"{{{key}}}\", str(value))\n                            formatted_messages.append(formatted)\n                    processed_text = \"\\n\".join(formatted_messages)\n                else:\n                    # 템플릿 없으면 content만 추출\n                    processed_text = \"\\n\".join([\n                        msg.get('content', '') for msg in selected_messages\n                        if isinstance(msg, dict) and msg.get('content')\n                    ])\n\n                logger.debug(f\"[ChatInput] Processed history text: {processed_text[:100]}...\")\n        except (json.JSONDecodeError, ValueError):\n            # JSON이 아니면 원본 텍스트 그대로 사용\n            logger.debug(f\"[ChatInput] Not a JSON array, using original text\")\n            processed_text = self.input_value\n\n        history_message = await Message.create(\n            text=processed_text,\n            sender=self.sender,\n            sender_name=self.sender_name,\n            session_id=self.session_id,\n            files=self.files,\n            properties={\n                \"background_color\": background_color,\n                \"text_color\": text_color,\n                \"icon\": icon,\n            },\n        )\n        if self.session_id and isinstance(history_message, Message) and self.should_store_message:\n            stored_message = await self.send_message(\n                history_message,\n            )\n            self.history_message.value = stored_message\n            history_message = stored_message\n\n        self.status = history_message\n        return history_message\n    \n    async def message_response(self) -> Message:\n        \"\"\"\n        가장 최근에 입력한 유저 메세지 입력\n        \"\"\"\n        background_color = self.background_color\n        text_color = self.text_color\n        icon = self.chat_icon\n\n        # input_value가 JSON 배열인지 확인하고 파싱\n        processed_text = self.input_value\n        try:\n            # JSON 배열 형식의 멀티턴 메시지 처리\n            messages = json.loads(self.input_value)\n            if isinstance(messages, list) and len(messages) > 0:\n                # sender_type 필터 적용\n                sender_type = getattr(self, 'sender_type', 'User Only')\n                if sender_type == 'User Only':\n                    messages = [msg for msg in messages if msg.get('role') == 'user']\n                elif sender_type == 'AI Only':\n                    messages = [msg for msg in messages if msg.get('role') in ['assistant', 'ai']]\n                # 'All'이면 필터링 안함\n\n                # AI 응답에서 코드 블록 및 마크다운 테이블 제거 (옵션이 활성화된 경우)\n                remove_code_blocks = getattr(self, 'remove_code_blocks', False)\n                remove_markdown_tables = getattr(self, 'remove_markdown_tables', False)\n\n                if remove_code_blocks or remove_markdown_tables:\n                    for msg in messages:\n                        if isinstance(msg, dict) and msg.get('role') in ['assistant', 'ai']:\n                            content = msg.get('content', '')\n\n                            # 코드 블록 제거: ```...``` 형식\n                            if remove_code_blocks:\n                                # 멀티라인 코드 블록 제거 (```language\\ncode\\n``` 형식)\n                                content = re.sub(r'```[\\s\\S]*?```', '', content, flags=re.MULTILINE)\n                                # 인라인 코드는 유지 (`code` 형식)\n\n                            # 마크다운 테이블 제거\n                            if remove_markdown_tables:\n                                # 테이블 행 패턴 (| col1 | col2 | 형식)\n                                # 연속된 테이블 행들을 찾아서 제거\n                                content = re.sub(r'(?:^\\|.+\\|$\\n?)+', '', content, flags=re.MULTILINE)\n\n                            msg['content'] = content.strip()\n\n                # 가장 최근 메시지만 가져오기\n                selected_messages = messages[-1]\n\n                logger.debug(f\"[ChatInput] Processing {len(selected_messages)} messages from total {len(messages)} \"\n                           f\"(sender_type={sender_type})\")\n\n                processed_text = selected_messages['content']\n\n                logger.debug(f\"[ChatInput] Processed text: {processed_text}...\")\n        except (json.JSONDecodeError, ValueError):\n            # JSON이 아니면 원본 텍스트 그대로 사용\n            logger.debug(f\"[ChatInput] Not a JSON array, using original text\")\n            processed_text = self.input_value\n\n        message = await Message.create(\n            text=processed_text,\n            sender=self.sender,\n            sender_name=self.sender_name,\n            session_id=self.session_id,\n            files=self.files,\n            properties={\n                \"background_color\": background_color,\n                \"text_color\": text_color,\n                \"icon\": icon,\n            },\n        )\n        if self.session_id and isinstance(message, Message) and self.should_store_message:\n            stored_message = await self.send_message(\n                message,\n            )\n            self.message.value = stored_message\n            message = stored_message\n\n        self.status = message\n        return message\n"
+              },
+              "files": {
+                "_input_type": "FileInput",
+                "advanced": true,
+                "display_name": "Files",
+                "dynamic": false,
+                "fileTypes": [
+                  "csv",
+                  "json",
+                  "pdf",
+                  "txt",
+                  "md",
+                  "mdx",
+                  "yaml",
+                  "yml",
+                  "xml",
+                  "html",
+                  "htm",
+                  "docx",
+                  "py",
+                  "sh",
+                  "sql",
+                  "js",
+                  "ts",
+                  "tsx",
+                  "jpg",
+                  "jpeg",
+                  "png",
+                  "bmp",
+                  "image"
+                ],
+                "file_path": "",
+                "info": "Files to be sent with the message.",
+                "list": true,
+                "list_add_label": "Add More",
+                "name": "files",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "temp_file": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "file",
+                "value": ""
+              },
+              "input_value": {
+                "_input_type": "MultilineInput",
+                "advanced": false,
+                "ai_enabled": false,
+                "copy_field": false,
+                "display_name": "Input Text",
+                "dynamic": false,
+                "info": "Message to be passed as input.",
+                "input_types": [],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "multiline": true,
+                "name": "input_value",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": "너가 코딩할 수 있는 언어 모두 알려줘."
+              },
+              "n_messages": {
+                "_input_type": "IntInput",
+                "advanced": true,
+                "display_name": "Number of Messages",
+                "dynamic": false,
+                "info": "Number of recent messages to process from history. Default: 1 (last message only)",
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "n_messages",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "int",
+                "value": 20
+              },
+              "order": {
+                "_input_type": "DropdownInput",
+                "advanced": true,
+                "combobox": false,
+                "dialog_inputs": {},
+                "display_name": "Message Order",
+                "dynamic": false,
+                "external_options": {},
+                "info": "Order of messages (Descending = newest first).",
+                "name": "order",
+                "options": [
+                  "Ascending",
+                  "Descending"
+                ],
+                "options_metadata": [],
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "toggle": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "str",
+                "value": "Ascending"
+              },
+              "remove_code_blocks": {
+                "_input_type": "BoolInput",
+                "advanced": true,
+                "display_name": "Remove Code Blocks",
+                "dynamic": false,
+                "info": "Remove code blocks (```...```) from AI responses in chat history.",
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "remove_code_blocks",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "bool",
+                "value": false
+              },
+              "remove_markdown_tables": {
+                "_input_type": "BoolInput",
+                "advanced": true,
+                "display_name": "Remove Markdown Tables",
+                "dynamic": false,
+                "info": "Remove markdown tables from chat history.",
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "remove_markdown_tables",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "bool",
+                "value": false
+              },
+              "sender": {
+                "_input_type": "DropdownInput",
+                "advanced": true,
+                "combobox": false,
+                "dialog_inputs": {},
+                "display_name": "Sender Type",
+                "dynamic": false,
+                "external_options": {},
+                "info": "Type of sender.",
+                "name": "sender",
+                "options": [
+                  "Machine",
+                  "User"
+                ],
+                "options_metadata": [],
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "toggle": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "str",
+                "value": "User"
+              },
+              "sender_name": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Sender Name",
+                "dynamic": false,
+                "info": "Name of the sender.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "sender_name",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": "User"
+              },
+              "sender_type": {
+                "_input_type": "DropdownInput",
+                "advanced": true,
+                "combobox": false,
+                "dialog_inputs": {},
+                "display_name": "Sender Type Filter",
+                "dynamic": false,
+                "external_options": {},
+                "info": "Filter messages by sender type.",
+                "name": "sender_type",
+                "options": [
+                  "User Only",
+                  "AI Only",
+                  "All"
+                ],
+                "options_metadata": [],
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "toggle": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "str",
+                "value": "All"
+              },
+              "session_id": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Session ID",
+                "dynamic": false,
+                "info": "The session ID of the chat. If empty, the current session ID parameter will be used.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "session_id",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "should_store_message": {
+                "_input_type": "BoolInput",
+                "advanced": true,
+                "display_name": "Store Messages",
+                "dynamic": false,
+                "info": "Store the message in the history.",
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "should_store_message",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "bool",
+                "value": true
+              },
+              "template": {
+                "_input_type": "MultilineInput",
+                "advanced": true,
+                "ai_enabled": false,
+                "copy_field": false,
+                "display_name": "Message Template",
+                "dynamic": false,
+                "info": "Template for formatting messages. Use {content}, {role}, etc. Leave empty for raw content only.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "multiline": true,
+                "name": "template",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": "{role}: {content}"
+              },
+              "text_color": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Text Color",
+                "dynamic": false,
+                "info": "The text color of the name",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "text_color",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              }
+            },
+            "tool_mode": false
+          },
+          "showNode": true,
+          "type": "ChatInput"
+        },
+        "dragging": false,
+        "id": "ChatInput-GEl4T",
+        "measured": {
+          "height": 255,
+          "width": 320
+        },
+        "position": {
+          "x": 280.6462357040602,
+          "y": 1017.4600474618433
+        },
+        "selected": false,
+        "type": "genericNode"
+      },
+      {
+        "data": {
+          "id": "ChatOutput-RGgko",
+          "node": {
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "description": "Display a chat message in the Playground.",
+            "display_name": "Chat Output",
+            "documentation": "/doc/chat_output_guide.html",
+            "edited": false,
+            "field_order": [
+              "input_value",
+              "should_store_message",
+              "sender",
+              "sender_name",
+              "session_id",
+              "data_template",
+              "background_color",
+              "chat_icon",
+              "text_color",
+              "clean_data"
+            ],
+            "frozen": false,
+            "icon": "MessagesSquare",
+            "legacy": false,
+            "lf_version": "260304-007",
+            "metadata": {
+              "code_hash": "7785267c47b5",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "orjson",
+                    "version": "3.10.15"
+                  },
+                  {
+                    "name": "fastapi",
+                    "version": "0.123.5"
+                  },
+                  {
+                    "name": "lfx",
+                    "version": "0.3.0"
+                  }
+                ],
+                "total_dependencies": 3
+              },
+              "module": "custom_components.chat_output"
+            },
+            "minimized": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Output Message",
+                "group_outputs": false,
+                "method": "message_response",
+                "name": "message",
+                "selected": "Message",
+                "tool_mode": true,
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__"
+              }
+            ],
+            "pinned": false,
+            "template": {
+              "_type": "Component",
+              "background_color": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Background Color",
+                "dynamic": false,
+                "info": "The background color of the icon.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "background_color",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "chat_icon": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Icon",
+                "dynamic": false,
+                "info": "The icon of the message.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "chat_icon",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "clean_data": {
+                "_input_type": "BoolInput",
+                "advanced": true,
+                "display_name": "Basic Clean Data",
+                "dynamic": false,
+                "info": "Whether to clean the data",
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "clean_data",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "bool",
+                "value": true
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "from collections.abc import Generator\nfrom typing import Any\n\nimport orjson\nfrom fastapi.encoders import jsonable_encoder\n\nfrom lfx.base.io.chat import ChatComponent\nfrom lfx.helpers.data import safe_convert\nfrom lfx.inputs.inputs import BoolInput, DropdownInput, HandleInput, MessageTextInput\nfrom lfx.schema.data import Data\nfrom lfx.schema.dataframe import DataFrame\nfrom lfx.schema.message import Message\nfrom lfx.schema.properties import Source\nfrom lfx.template.field.base import Output\nfrom lfx.utils.constants import (\n    MESSAGE_SENDER_AI,\n    MESSAGE_SENDER_NAME_AI,\n    MESSAGE_SENDER_USER,\n)\n\n\nclass ChatOutput(ChatComponent):\n    display_name = \"Chat Output\"\n    description = \"Display a chat message in the Playground.\"\n    documentation: str = \"/doc/chat_output_guide.html\"\n    icon = \"MessagesSquare\"\n    name = \"ChatOutput\"\n    minimized = False\n\n    inputs = [\n        HandleInput(\n            name=\"input_value\",\n            display_name=\"Inputs\",\n            info=\"Message to be passed as output.\",\n            input_types=[\"Data\", \"DataFrame\", \"Message\"],\n            required=True,\n        ),\n        BoolInput(\n            name=\"should_store_message\",\n            display_name=\"Store Messages\",\n            info=\"Store the message in the history.\",\n            value=True,\n            advanced=True,\n        ),\n        DropdownInput(\n            name=\"sender\",\n            display_name=\"Sender Type\",\n            options=[MESSAGE_SENDER_AI, MESSAGE_SENDER_USER],\n            value=MESSAGE_SENDER_AI,\n            advanced=True,\n            info=\"Type of sender.\",\n        ),\n        MessageTextInput(\n            name=\"sender_name\",\n            display_name=\"Sender Name\",\n            info=\"Name of the sender.\",\n            value=MESSAGE_SENDER_NAME_AI,\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"session_id\",\n            display_name=\"Session ID\",\n            info=\"The session ID of the chat. If empty, the current session ID parameter will be used.\",\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"data_template\",\n            display_name=\"Data Template\",\n            value=\"{text}\",\n            advanced=True,\n            info=\"Template to convert Data to Text. If left empty, it will be dynamically set to the Data's text key.\",\n        ),\n        MessageTextInput(\n            name=\"background_color\",\n            display_name=\"Background Color\",\n            info=\"The background color of the icon.\",\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"chat_icon\",\n            display_name=\"Icon\",\n            info=\"The icon of the message.\",\n            advanced=True,\n        ),\n        MessageTextInput(\n            name=\"text_color\",\n            display_name=\"Text Color\",\n            info=\"The text color of the name\",\n            advanced=True,\n        ),\n        BoolInput(\n            name=\"clean_data\",\n            display_name=\"Basic Clean Data\",\n            value=True,\n            info=\"Whether to clean the data\",\n            advanced=True,\n        ),\n    ]\n    outputs = [\n        Output(\n            display_name=\"Output Message\",\n            name=\"message\",\n            method=\"message_response\",\n        ),\n    ]\n\n    def _build_source(self, id_: str | None, display_name: str | None, source: str | None) -> Source:\n        source_dict = {}\n        if id_:\n            source_dict[\"id\"] = id_\n        if display_name:\n            source_dict[\"display_name\"] = display_name\n        if source:\n            # Handle case where source is a ChatOpenAI object\n            if hasattr(source, \"model_name\"):\n                source_dict[\"source\"] = source.model_name\n            elif hasattr(source, \"model\"):\n                source_dict[\"source\"] = str(source.model)\n            else:\n                source_dict[\"source\"] = str(source)\n        return Source(**source_dict)\n\n    async def message_response(self) -> Message:\n        from collections.abc import AsyncIterator, Iterator\n\n        # Check if input is a Message with streaming text (Iterator)\n        input_has_iterator = False\n        if isinstance(self.input_value, Message):\n            input_has_iterator = isinstance(self.input_value.text, (AsyncIterator, Iterator))\n\n        # If should_store_message is False and input has iterator, pass through for upper flow streaming\n        if not self.should_store_message and input_has_iterator:\n            # Pass through the message with iterator intact (don't consume it)\n            message = self.input_value\n            # Set minimal properties without consuming the iterator\n            message.sender = self.sender\n            message.sender_name = self.sender_name\n            if not message.session_id:\n                message.session_id = self.session_id or (self.graph.session_id if hasattr(self, \"graph\") else None) or \"\"\n            if not message.flow_id:\n                message.flow_id = self.graph.flow_id if hasattr(self, \"graph\") else None\n            self.message.value = message\n            self.status = message\n            return message\n\n        # Normal flow: convert to string\n        text = self.convert_to_string()\n\n        # Get source properties\n        source, icon, display_name, source_id = self.get_properties_from_source_component()\n        background_color = self.background_color\n        text_color = self.text_color\n        if self.chat_icon:\n            icon = self.chat_icon\n\n        # Create or use existing Message object\n        if isinstance(self.input_value, Message):\n            message = self.input_value\n            # Update message properties\n            message.text = text\n        else:\n            message = Message(text=text)\n\n        # Set message properties\n        message.sender = self.sender\n        message.sender_name = self.sender_name\n        message.session_id = self.session_id\n        message.flow_id = self.graph.flow_id if hasattr(self, \"graph\") else None\n        message.properties.source = self._build_source(source_id, display_name, source)\n        message.properties.icon = icon\n        message.properties.background_color = background_color\n        message.properties.text_color = text_color\n\n        # Store message if needed\n        if self.session_id and self.should_store_message:\n            if hasattr(self.input_value, 'id') and self.input_value.id:\n                # 이미 저장된 메시지 - 그대로 사용 (스트리밍 토큰과 연결 유지)\n                message = self.input_value\n                self.message.value = message\n            else:\n                stored_message = await self.send_message(message)\n                self.message.value = stored_message\n                message = stored_message\n        else:\n            self.message.value = message\n\n        self.status = message\n        return message\n\n    def _serialize_data(self, data: Data) -> str:\n        \"\"\"Serialize Data object to JSON string.\"\"\"\n        # Convert data.data to JSON-serializable format\n        serializable_data = jsonable_encoder(data.data)\n        # Serialize with orjson, enabling pretty printing with indentation\n        json_bytes = orjson.dumps(serializable_data, option=orjson.OPT_INDENT_2)\n        # Convert bytes to string and wrap in Markdown code blocks\n        return \"```json\\n\" + json_bytes.decode(\"utf-8\") + \"\\n```\"\n\n    def _validate_input(self) -> None:\n        \"\"\"Validate the input data and raise ValueError if invalid.\"\"\"\n        if self.input_value is None:\n            msg = \"Input data cannot be None\"\n            raise ValueError(msg)\n        if isinstance(self.input_value, list) and not all(\n            isinstance(item, Message | Data | DataFrame | str) for item in self.input_value\n        ):\n            invalid_types = [\n                type(item).__name__\n                for item in self.input_value\n                if not isinstance(item, Message | Data | DataFrame | str)\n            ]\n            msg = f\"Expected Data or DataFrame or Message or str, got {invalid_types}\"\n            raise TypeError(msg)\n        if not isinstance(\n            self.input_value,\n            Message | Data | DataFrame | str | list | Generator | type(None),\n        ):\n            type_name = type(self.input_value).__name__\n            msg = f\"Expected Data or DataFrame or Message or str, Generator or None, got {type_name}\"\n            raise TypeError(msg)\n\n    def convert_to_string(self) -> str | Generator[Any, None, None]:\n        \"\"\"Convert input data to string with proper error handling.\"\"\"\n        self._validate_input()\n        if isinstance(self.input_value, list):\n            return \"\\n\".join([safe_convert(item, clean_data=self.clean_data) for item in self.input_value])\n        if isinstance(self.input_value, Generator):\n            return self.input_value\n        return safe_convert(self.input_value)\n"
+              },
+              "data_template": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Data Template",
+                "dynamic": false,
+                "info": "Template to convert Data to Text. If left empty, it will be dynamically set to the Data's text key.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "data_template",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": "{text}"
+              },
+              "input_value": {
+                "_input_type": "HandleInput",
+                "advanced": false,
+                "display_name": "Inputs",
+                "dynamic": false,
+                "info": "Message to be passed as output.",
+                "input_types": [
+                  "Data",
+                  "DataFrame",
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "input_value",
+                "override_skip": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "other",
+                "value": ""
+              },
+              "sender": {
+                "_input_type": "DropdownInput",
+                "advanced": true,
+                "combobox": false,
+                "dialog_inputs": {},
+                "display_name": "Sender Type",
+                "dynamic": false,
+                "external_options": {},
+                "info": "Type of sender.",
+                "name": "sender",
+                "options": [
+                  "Machine",
+                  "User"
+                ],
+                "options_metadata": [],
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "toggle": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "str",
+                "value": "Machine"
+              },
+              "sender_name": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Sender Name",
+                "dynamic": false,
+                "info": "Name of the sender.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "sender_name",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": "AI"
+              },
+              "session_id": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Session ID",
+                "dynamic": false,
+                "info": "The session ID of the chat. If empty, the current session ID parameter will be used.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "session_id",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "should_store_message": {
+                "_input_type": "BoolInput",
+                "advanced": true,
+                "display_name": "Store Messages",
+                "dynamic": false,
+                "info": "Store the message in the history.",
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "should_store_message",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "bool",
+                "value": true
+              },
+              "text_color": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Text Color",
+                "dynamic": false,
+                "info": "The text color of the name",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "text_color",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              }
+            },
+            "tool_mode": false
+          },
+          "showNode": true,
+          "type": "ChatOutput"
+        },
+        "dragging": false,
+        "id": "ChatOutput-RGgko",
+        "measured": {
+          "height": 173,
+          "width": 320
+        },
+        "position": {
+          "x": 1174.898280101826,
+          "y": 1012.4077760245675
+        },
+        "selected": false,
+        "type": "genericNode"
+      },
+      {
+        "data": {
+          "id": "MXLLModelComponent-Tmcyn",
+          "node": {
+            "base_classes": [
+              "LanguageModel",
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {},
+            "description": "Runs a language model given a specified provider.",
+            "display_name": "Language Model",
+            "documentation": "/doc/llm_guide.html",
+            "edited": false,
+            "field_order": [
+              "provider",
+              "model_name",
+              "endpoint",
+              "api_key",
+              "custom_model_name",
+              "custom_params",
+              "stream",
+              "reasoning",
+              "reasoning_effort",
+              "input_value",
+              "project_id",
+              "ollama_base_url",
+              "system_message",
+              "temperature"
+            ],
+            "frozen": false,
+            "icon": "brain-circuit",
+            "legacy": false,
+            "lf_version": "260304-007",
+            "metadata": {
+              "code_hash": "261c7e926213",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "lfx",
+                    "version": "0.3.0"
+                  },
+                  {
+                    "name": "langchain_openai",
+                    "version": "0.2.12"
+                  },
+                  {
+                    "name": "trinity",
+                    "version": "260304.post7"
+                  }
+                ],
+                "total_dependencies": 3
+              },
+              "keywords": [
+                "model",
+                "llm",
+                "language model",
+                "large language model"
+              ],
+              "module": "custom_components.language_model"
+            },
+            "minimized": false,
+            "output_types": [],
+            "outputs": [
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Model Response",
+                "group_outputs": false,
+                "method": "text_response",
+                "name": "text_output",
+                "selected": "Message",
+                "tool_mode": true,
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__"
+              },
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Language Model",
+                "group_outputs": false,
+                "method": "build_model",
+                "name": "model_output",
+                "tool_mode": true,
+                "types": [
+                  "LanguageModel"
+                ],
+                "value": "__UNDEFINED__"
+              }
+            ],
+            "pinned": false,
+            "priority": 0,
+            "template": {
+              "_type": "Component",
+              "api_key": {
+                "_input_type": "SecretStrInput",
+                "advanced": true,
+                "display_name": "LLM API Key",
+                "dynamic": false,
+                "info": "",
+                "input_types": [],
+                "load_from_db": false,
+                "name": "api_key",
+                "override_skip": false,
+                "password": true,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "# =============================================================================\n# MXLLModelComponent (flow 컴포넌트)\n# ---------------------------------------------------------------------------\n# LLM Provider 선택 및 모델 설정 컴포넌트\n#\n# 작성: 2025-07-29 HJS\n# 수정 이력:\n#   - 2026-02-04 MYJ: input_value 입력 타입 수정\n#   - 2026-02-09 WDY: \n#       - Language Model 출력일때 Model Response 에러 처리\n#       - OpenAI Reasoning 모델의 temperature payload 오류 처리\n# =============================================================================\n\nfrom typing import Any, List\n\nfrom lfx.base.models.anthropic_constants import ANTHROPIC_MODELS_DETAILED\nfrom lfx.base.models.google_generative_ai_constants import GOOGLE_GENERATIVE_AI_MODELS_DETAILED\nfrom lfx.base.models.openai_constants import OPENAI_MODELS_DETAILED, OPENAI_REASONING_MODEL_NAMES\nfrom lfx.components_base.models import LanguageModelComponent\nfrom lfx.field_typing import LanguageModel\nfrom lfx.io import (\n    BoolInput,\n    DropdownInput,\n    NestedDictInput,\n    Output,\n    SecretStrInput,\n    StrInput,\n    MultilineInput,\n)\nfrom lfx.schema.dotdict import dotdict\nfrom langchain_openai import ChatOpenAI\n\nfrom trinity.model.providers import (\n    BimatrixProvider,\n    CustomProvider,\n    ProviderLanguageModelWrapper,\n)\nfrom trinity.types import DEFAULT_LLM_API_KEY_PLACEHOLDER, DEFAULT_LLM_ENDPOINT_PLACEHOLDER\nfrom trinity.utils.config import config\n\n# 외부 Provider 모델 목록 매핑\nEXTERNAL_PROVIDER_MODELS = {\n    \"OpenAI\": OPENAI_MODELS_DETAILED,\n    \"Anthropic\": ANTHROPIC_MODELS_DETAILED,\n    \"Google\": GOOGLE_GENERATIVE_AI_MODELS_DETAILED,\n}\n\nclass MXLLModelComponent(LanguageModelComponent):\n    \"\"\"\n    LLM Provider와 모델 이름을 선택하여 언어모델을 구성하는 컴포넌트\n\n    지원하는 Provider:\n    - BI-MATRIX (G-MATRIX): 내부 Provider\n    - Custom: 사용자 정의 LLM\n    - OpenAI (외부)\n    - Anthropic (외부)\n    - Google (외부)\n    \"\"\"\n\n    documentation: str = \"/doc/llm_guide.html\"\n    priority = 0\n\n    _provider_config = ProviderLanguageModelWrapper()\n\n    PROVIDER_CLASSES = {\n        \"BI-MATRIX\": BimatrixProvider,\n        \"Custom\": CustomProvider\n    }\n\n    # Provider를 사용자 정의로 교체하고, 나머지 입력은 상위의 것을 재사용\n    inputs = [\n        DropdownInput(\n            name=\"provider\",\n            display_name=\"Model Provider\",\n            options=_provider_config.provider_names,\n            value=\"BI-MATRIX\",\n            info=\"Select the model provider\",\n            real_time_refresh=True,\n            options_metadata=_provider_config.provider_icons,\n        ),\n        DropdownInput(\n            name=\"model_name\",\n            display_name=\"Model Name\",\n            options=_provider_config.provider_models.get(\"BI-MATRIX\", []),\n            value=_provider_config.provider_models.get(\"BI-MATRIX\", [])[0],\n            info=\"Select the model to use\",\n            real_time_refresh=True,\n        ),\n        StrInput(\n            name=\"endpoint\",\n            display_name=\"LLM Endpoint\",\n            value=DEFAULT_LLM_ENDPOINT_PLACEHOLDER,\n            required=False,\n            show=True,\n            advanced=True,\n        ),\n        SecretStrInput(\n            name=\"api_key\",\n            display_name=\"LLM API Key\",\n            value=DEFAULT_LLM_API_KEY_PLACEHOLDER,\n            required=False,\n            show=True,\n            advanced=True,\n        ),\n        StrInput(\n            name=\"custom_model_name\",\n            display_name=\"Model Name\",\n            required=False,\n            show=False,\n        ),\n        NestedDictInput(\n            name=\"custom_params\",\n            display_name=\"Custom Parameters\",\n            info=\"Custom provider parameters: headers, payload, proxies, response_path, stream_content_path\",\n            value={\n                \"headers\": {\n                    \"content-Type\": \"application/json\",\n                    \"X-API-Key\": \"API key\"\n                },\n                \"payload\": {\n                    \"n\": 1,\n                    \"temperature\": 0.1,\n                    \"top_p\": 1.0,\n                    \"repetition_penalty\": 1.0\n                },\n                \"proxies\": \"\",\n                \"response_path\": 'choices[0][\"message\"][\"content\"]',\n                \"stream_content_path\": 'choices[0][\"delta\"][\"content\"]',\n            },\n            required=True,\n            show=False,\n            advanced=True,\n        ),\n        BoolInput(\n            name=\"stream\",\n            display_name=\"Stream\",\n            info=\"Whether to stream the response\",\n            value=True,\n            advanced=True,\n        ),\n        BoolInput(\n            name=\"reasoning\",\n            display_name=\"Reasoning\",\n            info=\"Whether to use the reasoning ability\",\n            value=True,\n            advanced=True,\n        ),\n        DropdownInput(\n            name=\"reasoning_effort\",\n            display_name=\"Reasoning Effort\",\n            options=[\"low\", \"medium\", \"high\"],\n            value=\"low\",\n            info=\"Reasoning effort level for gpt-oss models. Higher levels produce more thorough reasoning but take longer.\",\n            advanced=True,\n        ),\n    ] + [\n        MultilineInput(\n            name=\"input_value\",\n            display_name=\"Input\",\n            info=\"The input text to send to the model\",\n            tool_mode=True,\n            required=False,\n        ),\n    ] + [input for input in LanguageModelComponent.inputs[3:] if input.name not in (\"stream\", \"input_value\")]\n\n    outputs = [\n        Output(display_name=\"Model Response\", name=\"text_output\", method=\"text_response\", types=[\"Message\"], selected=\"Message\"),\n        Output(display_name=\"Language Model\", name=\"model_output\", method=\"build_model\"),\n    ]\n\n    @classmethod\n    def _get_provider_models(cls, provider_name: str) -> List[str]:\n        \"\"\"Provider 클래스에서 사용 가능한 모델 목록을 가져옵니다.\"\"\"\n        # 내부 Provider는 클래스에서 가져오기\n        provider_class = cls.PROVIDER_CLASSES.get(provider_name)\n        if provider_class and hasattr(provider_class, 'AVAILABLE_MODELS'):\n            return provider_class.AVAILABLE_MODELS.copy()\n\n        # 외부 Provider는 constants에서 동적으로 가져오기\n        models_detailed = EXTERNAL_PROVIDER_MODELS.get(provider_name)\n        if models_detailed:\n            return [\n                m[\"name\"] for m in models_detailed\n                if not m.get(\"deprecated\", False) and not m.get(\"not_supported\", False)\n            ]\n\n        return []\n\n    def _create_provider_instance(self, provider_name: str):\n        \"\"\"Provider 인스턴스를 생성합니다.\"\"\"\n        provider_class = self.PROVIDER_CLASSES.get(provider_name)\n        if not provider_class:\n            raise ValueError(f\"Unsupported provider: {provider_name}\")\n\n        # endpoint 값 처리: DEFAULT_LLM_ENDPOINT_PLACEHOLDER 경우 config에서 가져오기\n        endpoint_url = self.endpoint\n        if endpoint_url == DEFAULT_LLM_ENDPOINT_PLACEHOLDER:\n            endpoint_url = config.get_value(\"LLM_URL\")\n\n        # api_key 값 처리: DEFAULT_LLM_API_KEY_PLACEHOLDER 경우 config에서 가져오기\n        api_key_value = getattr(self, 'api_key', '')\n        if api_key_value == DEFAULT_LLM_API_KEY_PLACEHOLDER:\n            api_key_value = config.get_value(\"LLM_API_KEY\", \"\")\n\n        # 공통 파라미터\n        streaming = getattr(self, 'stream', True)\n\n        # context에서 deep_research 모드 확인 (OpenWebUI deep research 기능)\n        deep_research = False\n        if hasattr(self, 'ctx') and self.ctx:\n            deep_research = self.ctx.get(\"deep_research\", False)\n\n        if self.provider == \"Custom\":\n            custom_params = getattr(self, 'custom_params', {}) or {}\n            model_name = getattr(self, 'custom_model_name', '')\n            proxies = custom_params.get('proxies', '')\n            headers = custom_params.get('headers', {})\n\n            return provider_class(\n                base_url=endpoint_url,\n                custom_params=custom_params,\n                api_key=api_key_value,\n                temperature=self.temperature,\n                top_p=0.85,\n                model_name=model_name,\n                streaming=streaming,\n                proxies=proxies,\n                headers=headers,\n            )\n        else:\n            model_name = getattr(self, 'model_name', '')\n            reasoning_effort = getattr(self, 'reasoning_effort', 'low')\n            return provider_class(\n                base_url=endpoint_url,\n                api_key=api_key_value,\n                temperature=self.temperature,\n                top_p=0.85,\n                reasoning=self.reasoning,\n                model_name=model_name,\n                streaming=streaming,\n                deep_research=deep_research,  # deep research 모드 전달\n                reasoning_effort=reasoning_effort,  # reasoning effort 전달\n            )\n\n    async def text_response(self):\n        \"\"\"\n        Model Response 메서드 오버라이드\n\n        input_value가 없을 때도 처리할 수 있도록 수정\n        (Language Model output을 선택했을 때는 이 메서드가 호출되지 않아야 함)\n        \"\"\"\n        # input_value가 없으면 빈 Message 반환\n        if not getattr(self, 'input_value', None):\n            from lfx.schema import Message\n            return Message(text=\"\")\n\n        # input_value가 있으면 상위 클래스의 text_response 호출\n        return await super().text_response()\n\n    def build_model(self) -> LanguageModel:\n        \"\"\"\n        Provider에 따라 적절한 LanguageModel 인스턴스 생성\n\n        지원하는 Provider:\n        - BI-MATRIX: 내부 Provider 클래스 사용\n        - Custom: 사용자 정의 custom_params 사용\n        - OpenAI, Anthropic, Google: 상위 클래스 로직 사용\n        \"\"\"\n        # 내부 Provider\n        if self.provider in self.PROVIDER_CLASSES:\n            provider = self._create_provider_instance(self.provider)\n            return ProviderLanguageModelWrapper(provider=provider)\n        else:\n            # 외부 Provider (OpenAI, Anthropic, Google)\n            # api_key 값 처리: DEFAULT_LLM_API_KEY_PLACEHOLDER 경우 config에서 가져오기\n            api_key_value = getattr(self, 'api_key', '')\n            if api_key_value == DEFAULT_LLM_API_KEY_PLACEHOLDER or not api_key_value:\n                api_key_value = config.get_value(\"LLM_API_KEY\", \"\")\n            self.api_key = api_key_value\n\n            # OpenAI Reasoning 모델은 temperature가 설정되지 않도록 처리\n            if self.provider == \"OpenAI\" and self.model_name in OPENAI_REASONING_MODEL_NAMES:\n                llm = ChatOpenAI(\n                    model=self.model_name,\n                    streaming=getattr(self, 'stream', True),\n                    api_key=api_key_value,\n                )\n                llm.temperature = None\n                return llm\n\n            # 부모 클래스가 기대하는 model 형식으로 설정\n            self.model = [{\n                \"name\": self.model_name,\n                \"provider\": self.provider,\n                \"metadata\": {\n                    \"model_class\": self._get_model_class(self.provider),\n                    \"model_name_param\": \"model\",\n                    \"api_key_param\": \"api_key\",\n                }\n            }]\n            return super().build_model()\n\n    def _get_model_class(self, provider_name: str) -> str:\n        \"\"\"Provider에 맞는 LangChain 모델 클래스 이름을 반환합니다.\"\"\"\n        model_class_map = {\n            \"OpenAI\": \"ChatOpenAI\",\n            \"Anthropic\": \"ChatAnthropic\",\n            \"Google\": \"ChatGoogleGenerativeAIFixed\",\n        }\n        return model_class_map.get(provider_name, \"ChatOpenAI\")\n\n    def update_build_config(\n        self, build_config: dotdict, field_value: Any, field_name: str | None = None\n    ) -> dotdict:\n        \"\"\"\n        UI 빌드 구성값을 동적으로 수정합니다.\n\n        처리 내용:\n        1) Provider 변경 시 해당 Provider에서 지원하는 모델 목록 동적 로드\n        2) Provider별 필드 visibility 설정 (provider_wrapper.py에서 정의)\n        \"\"\"\n        if field_name == \"provider\":\n            # 모든 Provider 필드를 먼저 숨김\n            all_fields = set()\n            for fields in self._provider_config.provider_fields.values():\n                all_fields.update(fields)\n\n            for field in all_fields:\n                if field in build_config:\n                    build_config[field][\"show\"] = False\n\n            # 현재 선택된 Provider의 필드만 표시\n            current_provider = field_value if field_name == \"provider\" else build_config.get(\"provider\", {}).get(\"value\", \"BI-MATRIX\")\n            models = self._get_provider_models(current_provider)\n            visible_fields = self._provider_config.provider_fields.get(current_provider, [])\n\n            for field in visible_fields:\n                if field in build_config:\n                    build_config[field][\"show\"] = True\n\n            # Provider별 모델 목록 업데이트\n            if models:\n                build_config[\"model_name\"][\"options\"] = models\n                if \"value\" not in build_config[\"model_name\"] or field_name == \"provider\":\n                    build_config[\"model_name\"][\"value\"] = models[0]\n\n        return super().update_build_config(build_config, field_value, field_name)\n"
+              },
+              "custom_model_name": {
+                "_input_type": "StrInput",
+                "advanced": false,
+                "display_name": "Model Name",
+                "dynamic": false,
+                "info": "",
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "custom_model_name",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": false,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "custom_params": {
+                "_input_type": "NestedDictInput",
+                "advanced": true,
+                "display_name": "Custom Parameters",
+                "dynamic": false,
+                "info": "Custom provider parameters: headers, payload, proxies, response_path, stream_content_path",
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "custom_params",
+                "override_skip": false,
+                "placeholder": "",
+                "required": true,
+                "show": false,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "NestedDict",
+                "value": {
+                  "headers": {
+                    "X-API-Key": "API key",
+                    "content-Type": "application/json"
+                  },
+                  "payload": {
+                    "n": 1,
+                    "repetition_penalty": 1,
+                    "temperature": 0.1,
+                    "top_p": 1
+                  },
+                  "proxies": "",
+                  "response_path": "choices[0][\"message\"][\"content\"]",
+                  "stream_content_path": "choices[0][\"delta\"][\"content\"]"
+                }
+              },
+              "endpoint": {
+                "_input_type": "StrInput",
+                "advanced": true,
+                "display_name": "LLM Endpoint",
+                "dynamic": false,
+                "info": "",
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "endpoint",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": "LLM_ENDPOINT"
+              },
+              "input_value": {
+                "_input_type": "MultilineInput",
+                "advanced": false,
+                "ai_enabled": false,
+                "copy_field": false,
+                "display_name": "Input",
+                "dynamic": false,
+                "info": "The input text to send to the model",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "multiline": true,
+                "name": "input_value",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": true,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "model_name": {
+                "_input_type": "DropdownInput",
+                "advanced": false,
+                "combobox": false,
+                "dialog_inputs": {},
+                "display_name": "Model Name",
+                "dynamic": false,
+                "external_options": {},
+                "info": "Select the model to use",
+                "name": "model_name",
+                "options": [
+                  "gpt-oss-120b",
+                  "gmatrix"
+                ],
+                "options_metadata": [],
+                "override_skip": false,
+                "placeholder": "",
+                "real_time_refresh": true,
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "toggle": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "str",
+                "value": "gpt-oss-120b"
+              },
+              "ollama_base_url": {
+                "_input_type": "MessageInput",
+                "advanced": false,
+                "display_name": "Ollama API URL",
+                "dynamic": false,
+                "info": "Endpoint of the Ollama API (Ollama only). Defaults to http://localhost:11434",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "ollama_base_url",
+                "override_skip": false,
+                "placeholder": "",
+                "real_time_refresh": true,
+                "required": false,
+                "show": false,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "project_id": {
+                "_input_type": "StrInput",
+                "advanced": false,
+                "display_name": "watsonx Project ID",
+                "dynamic": false,
+                "info": "The project ID associated with the foundation model (IBM watsonx.ai only)",
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "project_id",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": false,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "provider": {
+                "_input_type": "DropdownInput",
+                "advanced": false,
+                "combobox": false,
+                "dialog_inputs": {},
+                "display_name": "Model Provider",
+                "dynamic": false,
+                "external_options": {},
+                "info": "Select the model provider",
+                "name": "provider",
+                "options": [
+                  "BI-MATRIX",
+                  "OpenAI",
+                  "Anthropic",
+                  "Google",
+                  "Custom"
+                ],
+                "options_metadata": [
+                  {
+                    "icon": "brain-cog"
+                  },
+                  {
+                    "icon": "OpenAI"
+                  },
+                  {
+                    "icon": "Anthropic"
+                  },
+                  {
+                    "icon": "GoogleGenerativeAI"
+                  },
+                  {
+                    "icon": "building"
+                  }
+                ],
+                "override_skip": false,
+                "placeholder": "",
+                "real_time_refresh": true,
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "toggle": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "str",
+                "value": "BI-MATRIX"
+              },
+              "reasoning": {
+                "_input_type": "BoolInput",
+                "advanced": true,
+                "display_name": "Reasoning",
+                "dynamic": false,
+                "info": "Whether to use the reasoning ability",
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "reasoning",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "bool",
+                "value": true
+              },
+              "reasoning_effort": {
+                "_input_type": "DropdownInput",
+                "advanced": true,
+                "combobox": false,
+                "dialog_inputs": {},
+                "display_name": "Reasoning Effort",
+                "dynamic": false,
+                "external_options": {},
+                "info": "Reasoning effort level for gpt-oss models. Higher levels produce more thorough reasoning but take longer.",
+                "name": "reasoning_effort",
+                "options": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "options_metadata": [],
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "toggle": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "str",
+                "value": "low"
+              },
+              "stream": {
+                "_input_type": "BoolInput",
+                "advanced": true,
+                "display_name": "Stream",
+                "dynamic": false,
+                "info": "Whether to stream the response",
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "stream",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "bool",
+                "value": true
+              },
+              "system_message": {
+                "_input_type": "MultilineInput",
+                "advanced": false,
+                "ai_enabled": false,
+                "copy_field": false,
+                "display_name": "System Message",
+                "dynamic": false,
+                "info": "A system message that helps set the behavior of the assistant",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "multiline": true,
+                "name": "system_message",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              },
+              "temperature": {
+                "_input_type": "SliderInput",
+                "advanced": true,
+                "display_name": "Temperature",
+                "dynamic": false,
+                "info": "Controls randomness in responses",
+                "max_label": "",
+                "max_label_icon": "",
+                "min_label": "",
+                "min_label_icon": "",
+                "name": "temperature",
+                "override_skip": false,
+                "placeholder": "",
+                "range_spec": {
+                  "max": 1,
+                  "min": 0,
+                  "step": 0.01,
+                  "step_type": "float"
+                },
+                "required": false,
+                "show": true,
+                "slider_buttons": false,
+                "slider_buttons_options": [],
+                "slider_input": false,
+                "title_case": false,
+                "tool_mode": false,
+                "track_in_telemetry": false,
+                "type": "slider",
+                "value": 0.1
+              }
+            },
+            "tool_mode": false
+          },
+          "selected_output": "text_output",
+          "showNode": true,
+          "type": "MXLLModelComponent"
+        },
+        "dragging": false,
+        "id": "MXLLModelComponent-Tmcyn",
+        "measured": {
+          "height": 457,
+          "width": 320
+        },
+        "position": {
+          "x": 735.3506650588565,
+          "y": 1011.1447081652486
+        },
+        "selected": false,
+        "type": "genericNode"
+      },
+      {
+        "data": {
+          "id": "prompt_template-qLIfT",
+          "node": {
+            "base_classes": [
+              "Message"
+            ],
+            "beta": false,
+            "conditional_paths": [],
+            "custom_fields": {
+              "template": []
+            },
+            "description": "Create a prompt template with dynamic variables.",
+            "display_name": "Prompt Template",
+            "documentation": "/doc/prompt_guide.html",
+            "edited": false,
+            "error": null,
+            "field_order": [
+              "template_file",
+              "template",
+              "tool_placeholder"
+            ],
+            "frozen": false,
+            "full_path": null,
+            "icon": "braces",
+            "is_composition": null,
+            "is_input": null,
+            "is_output": null,
+            "legacy": false,
+            "lf_version": "260304-007",
+            "metadata": {
+              "code_hash": "1f502e1ae60a",
+              "dependencies": {
+                "dependencies": [
+                  {
+                    "name": "lfx",
+                    "version": "0.3.0"
+                  },
+                  {
+                    "name": "trinity",
+                    "version": "260304.post7"
+                  }
+                ],
+                "total_dependencies": 2
+              },
+              "module": "custom_components.prompt_template"
+            },
+            "minimized": false,
+            "name": "",
+            "output_types": [],
+            "outputs": [
+              {
+                "allows_loop": false,
+                "cache": true,
+                "display_name": "Prompt Result",
+                "group_outputs": false,
+                "hidden": null,
+                "loop_types": null,
+                "method": "build_prompt",
+                "name": "prompt_result",
+                "options": null,
+                "required_inputs": null,
+                "selected": "Message",
+                "tool_mode": true,
+                "types": [
+                  "Message"
+                ],
+                "value": "__UNDEFINED__"
+              }
+            ],
+            "pinned": false,
+            "priority": 3,
+            "replacement": null,
+            "template": {
+              "_type": "Component",
+              "code": {
+                "advanced": true,
+                "dynamic": true,
+                "fileTypes": [],
+                "file_path": "",
+                "info": "",
+                "list": false,
+                "load_from_db": false,
+                "multiline": true,
+                "name": "code",
+                "password": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "type": "code",
+                "value": "# =============================================================================\n# PromptComponent (flow 컴포넌트)\n# ---------------------------------------------------------------------------\n# 프롬프트 템플릿을 생성하는 컴포넌트.\n#\n# 작성: 2025-07-31 MYJ\n# 수정 이력:\n#   - 2025-09-09 MYJ: 코드 정리, 다국어 적용\n#   - 2025-02-11: 템플릿 파일 선택 기능 추가 (드롭다운 + 변수 자동 추출)\n# =============================================================================\n\nimport os\nfrom typing import Any\n\nfrom lfx.base.prompts.api_utils import process_prompt_template\nfrom lfx.custom.custom_component.component import Component\nfrom lfx.inputs.inputs import DefaultPromptField\nfrom lfx.io import DropdownInput, MessageTextInput, Output, PromptInput\nfrom lfx.schema.message import Message\nfrom lfx.template.utils import update_template_values\n\nfrom trinity.utils.i18n import i18n\nfrom trinity.utils.config import config\nfrom trinity.utils.logger import logger\n\nlang = config.LANGUAGE_CODE\n\n# 직접 입력 옵션\nCUSTOM_OPTION = \"직접 입력\"\n\n\ndef _get_template_files() -> list[str]:\n    \"\"\"prompt_template 디렉토리의 .md 파일 목록 반환\"\"\"\n    template_dir = os.path.join(config.base_path, \"prompt_template\")\n    if not os.path.isdir(template_dir):\n        return []\n    return sorted(f for f in os.listdir(template_dir) if f.lower().endswith(\".md\"))\n\n\ndef _read_template_file(filename: str) -> str:\n    \"\"\"prompt_template 디렉토리에서 파일 내용 읽기 (경로 순회 방지)\"\"\"\n    template_dir = os.path.join(config.base_path, \"prompt_template\")\n    file_path = os.path.join(template_dir, filename)\n    real_dir = os.path.realpath(template_dir)\n    real_file = os.path.realpath(file_path)\n    if not real_file.startswith(real_dir) or not os.path.isfile(real_file):\n        return \"\"\n    with open(real_file, \"r\", encoding=\"utf-8\") as f:\n        return f.read()\n\n\nclass PromptComponent(Component):\n    \"\"\"\n    프롬프트 템플릿을 받아 변수 삽입 및 동적 프롬프트 생성을 지원하는 컴포넌트.\n    prompt_template 디렉토리에서 템플릿 파일을 선택하면 내용이 로드되고,\n    {변수} 패턴이 자동으로 입력 노드로 생성됨.\n    \"\"\"\n\n    display_name: str = i18n.get(\"prompt_display_name\", lang)\n    description: str = i18n.get(\"prompt_description\", lang)\n    documentation: str = \"/doc/prompt_guide.html\"\n    icon = \"braces\"\n    trace_type = \"prompt\"\n    name = \"prompt_template\"\n    priority = 3\n\n    inputs = [\n        DropdownInput(\n            name=\"template_file\",\n            display_name=\"템플릿 파일\",\n            info=\"템플릿 파일을 선택하거나 '직접 입력'을 선택하세요.\",\n            options=[CUSTOM_OPTION] + _get_template_files(),\n            value=CUSTOM_OPTION,\n            refresh_button=True,\n            real_time_refresh=True,\n        ),\n        PromptInput(\n            name=\"template\",\n            display_name=i18n.get(\"prompt_template_display_name\", lang),\n            required=True,\n            info=i18n.get(\"prompt_template_info\", lang),\n        ),\n        MessageTextInput(\n            name=\"tool_placeholder\",\n            display_name=i18n.get(\"prompt_tool_placeholder_display_name\", lang),\n            tool_mode=True,\n            advanced=True,\n            info=i18n.get(\"prompt_tool_placeholder_info\", lang),\n        ),\n    ]\n\n    outputs = [\n        Output(\n            display_name=i18n.get(\"prompt_result_display_name\", lang),\n            name=\"prompt_result\",\n            method=\"build_prompt\"\n        ),\n    ]\n\n    def update_build_config(self, build_config: dict, field_value: Any, field_name: str | None = None) -> dict:\n        \"\"\"\n        템플릿 파일 드롭다운 옵션 갱신 및 파일 선택 시 템플릿 내용 로드 + 변수 추출\n        \"\"\"\n\n        # 1) 드롭다운 옵션 갱신 (초기 로드 또는 리프레시)\n        if field_name in (\"template_file\", None):\n            files = _get_template_files()\n            build_config[\"template_file\"][\"options\"] = [CUSTOM_OPTION] + files\n\n        # 2) 파일 선택 시 → 템플릿 내용 로드 + 변수 추출\n        if field_name == \"template_file\" and field_value and field_value != CUSTOM_OPTION:\n            content = _read_template_file(field_value)\n            if content:\n                build_config[\"template\"][\"value\"] = content\n\n                # 기존 커스텀 필드 정리 후 새 변수 추출\n                if \"custom_fields\" not in build_config:\n                    build_config[\"custom_fields\"] = {}\n                old_fields = build_config[\"custom_fields\"].get(\"template\", [])\n                for old_field in list(old_fields):\n                    old_fields.remove(old_field)\n                    build_config.pop(old_field, None)\n\n                try:\n                    process_prompt_template(\n                        template=content,\n                        name=\"template\",\n                        custom_fields=build_config[\"custom_fields\"],\n                        frontend_node_template=build_config,\n                    )\n                except Exception as e:\n                    logger.debug(f\"[PromptComponent] Template variable extraction failed: {e}\")\n\n        return build_config\n\n    async def build_prompt(self) -> Message:\n        \"\"\"\n        입력된 템플릿과 변수로부터 Prompt(Message) 객체 생성\n        \"\"\"\n\n        prompt = Message.from_template(**self._attributes)\n        self.status = prompt.text   # 상태로 마지막 텍스트 저장\n        return prompt\n\n    def _update_template(self, frontend_node: dict):\n        \"\"\"\n        템플릿 및 커스텀 필드 정보를 바탕으로 프론트엔드 노드의 템플릿 정보 갱신\n        (컴포넌트 설정값이 변경될 때 호출)\n        \"\"\"\n\n        prompt_template = frontend_node[\"template\"][\"template\"][\"value\"]\n        custom_fields = frontend_node[\"custom_fields\"]\n        frontend_node_template = frontend_node[\"template\"]\n        _ = process_prompt_template(\n            template=prompt_template,\n            name=\"template\",\n            custom_fields=custom_fields,\n            frontend_node_template=frontend_node_template,\n        )\n        return frontend_node\n\n    async def update_frontend_node(self, new_frontend_node: dict, current_frontend_node: dict):\n        \"\"\"\n        코드 유효성 검사 이후 호출되며,\n        템플릿이 변경됐을 때 프론트엔드에 필요한 템플릿 구조와 값을 갱신.\n        \"\"\"\n\n        frontend_node = await super().update_frontend_node(new_frontend_node, current_frontend_node)\n        template = frontend_node[\"template\"][\"template\"][\"value\"]\n\n        # process_prompt_template로 템플릿 및 커스텀 필드 정보 업데이트\n        _ = process_prompt_template(\n            template=template,\n            name=\"template\",\n            custom_fields=frontend_node[\"custom_fields\"],\n            frontend_node_template=frontend_node[\"template\"],\n        )\n\n        # 기존 노드에 세팅된 값 중 남아있어야 하는 값이 있다면 갱신해줌\n        update_template_values(new_template=frontend_node, previous_template=current_frontend_node[\"template\"])\n        return frontend_node\n\n    def _get_fallback_input(self, **kwargs):\n        \"\"\"\n        입력값이 제대로 전달되지 않았을 경우의 기본 프롬프트 필드 제공.\n        \"\"\"\n\n        return DefaultPromptField(**kwargs)\n"
+              },
+              "template": {
+                "_input_type": "PromptInput",
+                "advanced": false,
+                "display_name": "Template",
+                "dynamic": false,
+                "info": "Enter a prompt template with variables like {variable_name}.",
+                "list": false,
+                "list_add_label": "Add More",
+                "name": "template",
+                "override_skip": false,
+                "placeholder": "",
+                "required": true,
+                "show": true,
+                "title_case": false,
+                "tool_mode": false,
+                "trace_as_input": true,
+                "track_in_telemetry": false,
+                "type": "prompt",
+                "value": "# 답변규칙\n1. Reasoning 출력형식에 맞게 모든 답변의 마지막에 \"Reasoning\"을 추가할 것.\n2. 너와 관련된 질문에는 절대 답변하지 말고, 정중히 거절할 것\n\n# Reasoning 출력형식\n```Reasoning\n```"
+              },
+              "template_file": {
+                "_input_type": "DropdownInput",
+                "advanced": false,
+                "combobox": false,
+                "dialog_inputs": {},
+                "display_name": "템플릿 파일",
+                "dynamic": false,
+                "external_options": {},
+                "info": "템플릿 파일을 선택하거나 '직접 입력'을 선택하세요.",
+                "name": "template_file",
+                "options": [
+                  "직접 입력",
+                  "sample_system_prompt.md",
+                  "sample_tool_rule.md"
+                ],
+                "options_metadata": [],
+                "override_skip": false,
+                "placeholder": "",
+                "real_time_refresh": true,
+                "refresh_button": true,
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "toggle": false,
+                "tool_mode": false,
+                "trace_as_metadata": true,
+                "track_in_telemetry": true,
+                "type": "str",
+                "value": "직접 입력"
+              },
+              "tool_placeholder": {
+                "_input_type": "MessageTextInput",
+                "advanced": true,
+                "display_name": "Tool Placeholder",
+                "dynamic": false,
+                "info": "Input for tool mode placeholder.",
+                "input_types": [
+                  "Message"
+                ],
+                "list": false,
+                "list_add_label": "Add More",
+                "load_from_db": false,
+                "name": "tool_placeholder",
+                "override_skip": false,
+                "placeholder": "",
+                "required": false,
+                "show": true,
+                "title_case": false,
+                "tool_mode": true,
+                "trace_as_input": true,
+                "trace_as_metadata": true,
+                "track_in_telemetry": false,
+                "type": "str",
+                "value": ""
+              }
+            },
+            "tool_mode": false
+          },
+          "showNode": true,
+          "type": "prompt_template"
+        },
+        "dragging": true,
+        "id": "prompt_template-qLIfT",
+        "measured": {
+          "height": 373,
+          "width": 320
+        },
+        "position": {
+          "x": 285.69850714133577,
+          "y": 1443.1139160523048
+        },
+        "selected": true,
+        "type": "genericNode"
+      }
+    ],
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    }
+  },
+  "description": "",
+  "endpoint_name": null,
+  "folder_id": "b83d17af-546f-41bc-ada2-96f039986d80",
+  "gradient": null,
+  "icon": null,
+  "icon_bg_color": null,
+  "id": "d8cea181-0b6a-4a6d-a272-63ee6b25f481",
+  "is_component": false,
+  "locked": false,
+  "mcp_enabled": true,
+  "name": "flow",
+  "tags": [],
+  "updated_at": "2026-03-07T04:07:00+00:00",
+  "user_id": "466b9475-0e53-41d7-968a-ac128955efb2",
+  "webhook": false
+}

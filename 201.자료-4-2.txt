@@ -1,0 +1,496 @@
+{
+  "documents": [
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "LOG_ID",
+        "field_path": "LOG_ID",
+        "field_category": "Measure",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "10000004350",
+          "10000004351",
+          "10000004352",
+          "10000004353",
+          "10000004354"
+        ],
+        "lov_sql": null,
+        "dtype": "int64"
+      },
+      "page_content": "LOG_ID",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "SESSION_ID",
+        "field_path": "SESSION_ID",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "54730F505A5C4B37AAA29DF10D7243A6",
+          "0534CCFC0866478382CE35B254BD0D51",
+          "E20F86E665AA47F2B2D4911BA41F060D",
+          "8EA89EE2EF714655816202F87EE25AD4",
+          "B3A40F879F1642F38D46BCCFE8D054C1"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "SESSION_ID",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "MODULE_CODE",
+        "field_path": "MODULE_CODE",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "SD"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "MODULE_CODE",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "MODULE_NAME",
+        "field_path": "MODULE_NAME",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "i-AUD Designer"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "MODULE_NAME",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "LOGTYPE_CODE",
+        "field_path": "LOGTYPE_CODE",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "81",
+          "40",
+          "41",
+          "80",
+          "190"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "LOGTYPE_CODE",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "LOGTYPE_NAME",
+        "field_path": "LOGTYPE_NAME",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "Data Refreshed(보고서 코드)",
+          "Open report(보고서 코드)",
+          "Report Opened(보고서 코드)",
+          "Data Refresh(보고서 코드)",
+          "SQL Execute(DB 코드,실행 고유 Key,SQL Text)"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "LOGTYPE_NAME",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "USER_CODE",
+        "field_path": "USER_CODE",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "jhkim"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "USER_CODE",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "USER_NAME",
+        "field_path": "USER_NAME",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "김지혜"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "USER_NAME",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "ORG_NAME",
+        "field_path": "ORG_NAME",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "DX 2팀"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "ORG_NAME",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "IP_ADDR",
+        "field_path": "IP_ADDR",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "192.168.0.63"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "IP_ADDR",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "SERVER_IP",
+        "field_path": "SERVER_IP",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "127.0.0.1"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "SERVER_IP",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "LOG_START_TIME",
+        "field_path": "LOG_START_TIME",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "2024-07-05 11:56:24",
+          "2024-07-05 11:56:25",
+          "2024-07-05 11:56:26",
+          "2024-07-05 11:57:40",
+          "2024-07-05 11:57:41"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "LOG_START_TIME",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "LOG_END_TIME",
+        "field_path": "LOG_END_TIME",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "2024-07-05 11:56:24",
+          "2024-07-05 11:56:25",
+          "2024-07-05 11:56:26",
+          "2024-07-05 11:57:40",
+          "2024-07-05 11:57:41"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "LOG_END_TIME",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "OBJECT_CODE",
+        "field_path": "OBJECT_CODE",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "",
+          "MTXRPTY"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "OBJECT_CODE",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "SQL_TEXT",
+        "field_path": "SQL_TEXT",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "",
+          "SELECT    T1.OPTION_CODE \t\tAS \"OPTION_CODE\" \r\n \t\t, T1.OPTION_VALUE \t\tAS \"OPTION_VALUE\" \r\n \t\t, T1.OPTION_DESC \t\tAS \"OPTIO"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "SQL_TEXT",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "LOG_RESULT",
+        "field_path": "LOG_RESULT",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "Success"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "LOG_RESULT",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "LOG_ATTR1",
+        "field_path": "LOG_ATTR1",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "meta.designer.metaDesigner",
+          "meta.designer.metaDesignerOption",
+          "SYS_110",
+          "OPE_200"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "LOG_ATTR1",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "LOG_ATTR2",
+        "field_path": "LOG_ATTR2",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          ""
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "LOG_ATTR2",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "LOG_ATTR3",
+        "field_path": "LOG_ATTR3",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          "",
+          "0"
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "LOG_ATTR3",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "LOG_ATTR4",
+        "field_path": "LOG_ATTR4",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          ""
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "LOG_ATTR4",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "LOG_ATTR5",
+        "field_path": "LOG_ATTR5",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          ""
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "LOG_ATTR5",
+      "type": "Document"
+    },
+    {
+      "id": null,
+      "metadata": {
+        "data_code": "f4484fb2536c15aa74f8dd54441a92dfce6a314ccc7b4b015afe144b96853fa7",
+        "data_name": "agent-log",
+        "data_desc": "",
+        "field_code": "SCREEN_NAME",
+        "field_path": "SCREEN_NAME",
+        "field_category": "Dimension",
+        "field_formula": null,
+        "create_date": null,
+        "synonyms": [],
+        "values": [
+          ""
+        ],
+        "lov_sql": null,
+        "dtype": "object"
+      },
+      "page_content": "SCREEN_NAME",
+      "type": "Document"
+    }
+  ]
+}
